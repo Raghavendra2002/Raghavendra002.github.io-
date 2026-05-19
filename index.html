@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Raghavendra Atla — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F2;
+      --ink: #1A1814;
+      --muted: #8C8880;
+      --accent: #C8A97E;
+      --line: #E2DED8;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.4rem 5vw;
+      background: rgba(247,245,242,0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 0 5vw;
+      padding-top: 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg-text {
+      position: absolute;
+      right: -2vw; top: 50%;
+      transform: translateY(-50%);
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(6rem, 18vw, 18rem);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--line);
+      white-space: nowrap;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0;
+      animation: fadeSlideIn 1.2s 0.2s ease forwards;
+    }
+    .hero-content { max-width: 700px; position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 1.8rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s 0.4s ease forwards;
+    }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s 0.6s ease forwards;
+    }
+    .hero h1 em { font-style: italic; color: var(--muted); }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s 0.8s ease forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeSlideIn 0.8s 1s ease forwards;
+    }
+    .btn {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 0.75rem 1.8rem;
+      border-radius: 3px;
+      transition: all 0.25s;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #333; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--white); transform: translateY(-1px); }
+
+    /* SECTIONS */
+    section { padding: 6rem 5vw; }
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 3.5rem;
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1;
+      max-width: 60px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    /* ABOUT */
+    .about { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-grid h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .about-grid p { color: var(--muted); font-size: 1rem; margin-bottom: 1rem; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 1rem; }
+    .info-list li {
+      display: flex; flex-direction: column;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .info-list li:last-child { border-bottom: none; }
+    .info-list .label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.2rem; }
+    .info-list .value { font-size: 0.95rem; color: var(--ink); }
+
+    /* EXPERIENCE */
+    .exp-card {
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 2rem 2.2rem;
+      background: var(--white);
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+    .exp-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); transform: translateY(-2px); }
+    .exp-header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .exp-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; }
+    .exp-company { font-weight: 500; color: var(--accent); font-size: 0.9rem; margin-top: 0.2rem; }
+    .exp-date { font-size: 0.78rem; color: var(--muted); letter-spacing: 0.05em; padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 2px; white-space: nowrap; }
+    .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+    .exp-bullets li { font-size: 0.93rem; color: var(--muted); padding-left: 1rem; position: relative; }
+    .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); }
+
+    /* SKILLS */
+    .skills-bg { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+    .skill-group {
+      padding: 1.8rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      transition: border-color 0.2s;
+    }
+    .skill-group:hover { border-color: var(--accent); }
+    .skill-group-title { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .skill-tag {
+      font-size: 0.8rem;
+      padding: 0.3rem 0.7rem;
+      background: var(--bg);
+      border-radius: 2px;
+      color: var(--ink);
+    }
+
+    /* CERTIFICATIONS & EDUCATION */
+    .cert-edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .cert-card, .edu-card {
+      padding: 1.8rem 2rem;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--white);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .cert-card:hover, .edu-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .cert-icon { font-size: 1.6rem; margin-bottom: 0.8rem; }
+    .cert-name { font-family: 'DM Serif Display', serif; font-size: 1.1rem; margin-bottom: 0.3rem; }
+    .cert-sub { font-size: 0.82rem; color: var(--muted); }
+
+    /* CONTACT */
+    .contact-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .contact-inner h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin-bottom: 1rem;
+    }
+    .contact-inner p { color: var(--muted); margin-bottom: 2.5rem; }
+    .contact-links { display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+    .contact-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      display: flex; align-items: center; gap: 0.5rem;
+      padding: 0.7rem 1.4rem;
+      border: 1.5px solid var(--line);
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .contact-link:hover { border-color: var(--ink); background: var(--ink); color: var(--white); }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    /* ANIMATION */
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .about-grid, .cert-edu-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .nav-links { display: none; }
+      .hero-bg-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">Raghavendra.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">HCM</div>
+    <div class="hero-content">
+      <span class="hero-tag">PeopleSoft Consultant</span>
+      <h1>Raghavendra<br><em>Atla</em></h1>
+      <p>PeopleSoft Techno-Functional Consultant at TCS, specialising in HCM modules, PeopleCode, and cloud technologies. Based in Mumbai, India.</p>
+      <div class="hero-actions">
+        <a href="#experience" class="btn btn-primary">View Experience</a>
+        <a href="#contact" class="btn btn-outline">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="section-label">About</div>
+    <div class="about-grid">
+      <div>
+        <h2>Techno-Functional Consultant with a cloud mindset.</h2>
+        <p>With hands-on experience in PeopleSoft HCM modules including Core HR, Position Management, Self-Service, and Talent Management, I bridge the gap between business requirements and technical solutions.</p>
+        <p>Recently certified in Oracle Cloud Infrastructure (OCI) AI Foundations 2025, I'm continuously evolving toward emerging cloud and AI technologies.</p>
+      </div>
+      <ul class="info-list">
+        <li><span class="label">Location</span><span class="value">Mumbai, India</span></li>
+        <li><span class="label">Current Role</span><span class="value">PeopleSoft Techno-Functional Consultant · TCS</span></li>
+        <li><span class="label">Education</span><span class="value">B.Tech in IT · RVR & JC College of Engineering · 2024</span></li>
+        <li><span class="label">Email</span><span class="value">raghavendra.atla@gmail.com</span></li>
+        <li><span class="label">Phone</span><span class="value">+91-8247523203</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="section-label">Experience</div>
+    <div class="reveal">
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-title">PeopleSoft Techno-Functional Consultant</div>
+            <div class="exp-company">Tata Consultancy Services (TCS)</div>
+          </div>
+          <span class="exp-date">Aug 2024 – Present · Mumbai</span>
+        </div>
+        <ul class="exp-bullets">
+          <li>Collaborated with functional teams to gather and analyse business requirements for PeopleSoft HCM modules including Core HR and Position Management.</li>
+          <li>Designed and developed custom PeopleSoft pages, reports, and processes using PeopleCode and Application Designer.</li>
+          <li>Created and optimised SQL queries for HCM data extraction and validation to ensure data integrity.</li>
+          <li>Identified and resolved bugs, ensuring seamless business process execution and high-quality implementation.</li>
+          <li>Enhanced Application Engines, Components, and Reports to improve overall system efficiency.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="skills-bg" id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid reveal">
+      <div class="skill-group">
+        <div class="skill-group-title">ERP · PeopleSoft HCM</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Core HR</span>
+          <span class="skill-tag">Position Management</span>
+          <span class="skill-tag">Self-Service</span>
+          <span class="skill-tag">Learning & Development</span>
+          <span class="skill-tag">Security & Access Mgmt</span>
+          <span class="skill-tag">Talent Management</span>
+          <span class="skill-tag">Setups</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Languages & Tools</div>
+        <div class="skill-tags">
+          <span class="skill-tag">PeopleCode</span>
+          <span class="skill-tag">Application Designer</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">Fluid UI</span>
+          <span class="skill-tag">Application Engine</span>
+          <span class="skill-tag">Component Interface</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Cloud & AI</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Oracle Cloud (OCI)</span>
+          <span class="skill-tag">AI Foundations</span>
+          <span class="skill-tag">AWS</span>
+          <span class="skill-tag">Data Engineering on AWS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Other Programming</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span>
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">Spring Boot</span>
+          <span class="skill-tag">SQL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS & EDUCATION -->
+  <section id="education">
+    <div class="section-label">Certifications & Education</div>
+    <div class="cert-edu-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div class="cert-name">OCI AI Foundations 2025</div>
+        <div class="cert-sub">Oracle Cloud Infrastructure · 2025</div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">☁️</div>
+        <div class="cert-name">Data Engineering on AWS</div>
+        <div class="cert-sub">Udemy · May 2026 · 19 hours</div>
+        <a href="https://ude.my/UC-1f996d44-bcda-4436-80a1-b08e028f0081" target="_blank" style="display:inline-block; margin-top:0.8rem; font-size:0.75rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); text-decoration:none; border-bottom: 1px solid var(--accent); padding-bottom:1px;">View Certificate ↗</a>
+      </div>
+      <div class="edu-card" style="grid-column: 1 / -1;">
+        <div class="cert-icon">🎓</div>
+        <div class="cert-name">B.Tech in Information Technology</div>
+        <div class="cert-sub">RVR & JC College of Engineering · Class of 2024</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" style="background: var(--white); border-top: 1px solid var(--line);">
+    <div class="contact-inner reveal">
+      <h2>Let's connect.</h2>
+      <p>Open to interesting projects, collaborations, or just a good conversation about PeopleSoft and cloud tech.</p>
+      <div class="contact-links">
+        <a href="mailto:raghavendra.atla@gmail.com" class="contact-link">✉ Email</a>
+        <a href="https://www.linkedin.com/in/raghavendra-atla-1ab3ba200" target="_blank" class="contact-link">↗ LinkedIn</a>
+        <a href="tel:+918247523203" class="contact-link">📞 Call</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Raghavendra Atla · Mumbai, India
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+  </script>
+</body>
+</html>
